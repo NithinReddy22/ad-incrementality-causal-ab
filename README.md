@@ -2,7 +2,7 @@
 
 A statistical experimentation, **CUPED variance reduction**, **Propensity Score Matching (PSM)**, and **Uplift Modeling (T-Learner & X-Learner)** framework built with **SciPy**, **Statsmodels**, **Scikit-Learn**, and **LightGBM** to quantify true incremental ad lift across both randomized experiments and confounded observational data.
 
-> **Why Synthetic Data?** A controlled data-generating process (with known selection bias/confounding mechanisms and ground-truth individual counterfactual treatment effects $\tau(x)$) was intentionally used so we can mathematically verify CUPED variance shrinkage, PSM covariate debiasing, and CATE/Qini uplift recovery—turning counterfactual unobservability into a rigorous validation benchmark.
+> **Why Synthetic Data?** Using a controlled data-generating process (with known selection bias and ground-truth individual treatment effects $\tau(x)$) lets us mathematically verify CUPED variance shrinkage, PSM covariate debiasing, and CATE/Qini uplift recovery, turning counterfactual unobservability into a concrete validation benchmark.
 
 ![PSM Covariate Balance Love Plot](reports/figures/psm_covariate_balance.png)
 ![Qini Uplift Curve & Decile Validation](reports/figures/qini_uplift_curve.png)
