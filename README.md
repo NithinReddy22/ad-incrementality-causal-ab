@@ -2,6 +2,12 @@
 
 A statistical experimentation, **CUPED variance reduction**, **Propensity Score Matching (PSM)**, and **Uplift Modeling (T-Learner & X-Learner)** framework built with **SciPy**, **Statsmodels**, **Scikit-Learn**, and **LightGBM** to quantify true incremental ad lift across both randomized experiments and confounded observational data.
 
+> **Why Synthetic Data?** A controlled data-generating process (with known selection bias/confounding mechanisms and ground-truth individual counterfactual treatment effects $\tau(x)$) was intentionally used so we can mathematically verify CUPED variance shrinkage, PSM covariate debiasing, and CATE/Qini uplift recovery—turning counterfactual unobservability into a rigorous validation benchmark.
+
+![PSM Covariate Balance Love Plot](reports/figures/psm_covariate_balance.png)
+![Qini Uplift Curve & Decile Validation](reports/figures/qini_uplift_curve.png)
+![CUPED Variance Reduction](reports/figures/cuped_variance_reduction.png)
+
 ---
 
 ## Key Measured Results & Resume Metrics
@@ -29,14 +35,6 @@ A statistical experimentation, **CUPED variance reduction**, **Propensity Score 
    - **Propensity Score Matching (PSM):** Logistic propensity scoring + 1:1 caliper nearest-neighbor matching on logit propensity scores, achieving max SMD **`0.0120`** (`< 0.10` balance threshold).
    - **T-Learner & X-Learner (Künzel et al., 2019):** Estimates heterogeneous Conditional Average Treatment Effects (CATE) using LightGBM base learners and propensity-weighted imputed treatment effects $\hat{\tau}_X(x) = \hat{e}(x)\hat{\tau}_0(x) + (1-\hat{e}(x))\hat{\tau}_1(x)$.
    - **IPW-Debiased Qini Curve & ROI Simulation:** Top-30% persuadables achieved **`14.94%`** conversion lift vs. `9.72%` population average, increasing simulated campaign Net ROI by **`+134.15 pp`**.
-
----
-
-## Visual Diagnostics
-
-![CUPED Variance Reduction](reports/figures/cuped_variance_reduction.png)
-![PSM Covariate Balance Love Plot](reports/figures/psm_covariate_balance.png)
-![Qini Uplift Curve & Decile Validation](reports/figures/qini_uplift_curve.png)
 
 ---
 
